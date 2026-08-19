@@ -3,7 +3,7 @@ ___INFO___
 {
   "type": "TAG",
   "id": "cvt_yieldfeeds",
-  "version": 2,
+  "version": 1,
   "securityGroups": [],
   "displayName": "YieldFeeds Listings Widget",
   "brand": {
