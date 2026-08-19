@@ -3,7 +3,7 @@ ___INFO___
 {
   "type": "TAG",
   "id": "cvt_yieldfeeds",
-  "version": 1,
+  "version": 2,
   "securityGroups": [],
   "displayName": "YieldFeeds Listings Widget",
   "brand": {
@@ -32,21 +32,7 @@ ___TEMPLATE_PARAMETERS___
         "type": "NON_EMPTY"
       }
     ],
-    "help": "The placement ID from your YieldFeeds publisher dashboard."
-  },
-  {
-    "type": "TEXT",
-    "name": "containerSelector",
-    "displayName": "Container CSS selector (optional)",
-    "simpleValueType": true,
-    "help": "If set, the widget mounts inside the first element matching this selector (e.g. #sidebar). If empty, add <div data-yieldfeeds=\"YOUR_PLACEMENT_ID\"></div> to your page where the ads should appear."
-  },
-  {
-    "type": "CHECKBOX",
-    "name": "disableVisitorId",
-    "checkboxText": "Disable visitor id storage (consent mode)",
-    "simpleValueType": true,
-    "help": "When checked, the widget skips storing its localStorage visitor id and omits the click de-duplication parameter. Use when visitor consent for storage hasn't been granted."
+    "help": "The Placement ID from your YieldFeeds publisher dashboard."
   }
 ]
 
@@ -59,10 +45,8 @@ const queryPermission = require('queryPermission');
 const SCRIPT_URL = 'https://yieldfeeds.com/embed.js';
 
 const onLoaded = () => {
-  if (data.containerSelector) {
-    if (queryPermission('access_globals', 'execute', 'yieldfeeds.mount')) {
-      callInWindow('yieldfeeds.mount', data.containerSelector, data.placementId, {noId: !!data.disableVisitorId});
-    }
+  if (queryPermission('access_globals', 'execute', 'yieldfeeds.load')) {
+    callInWindow('yieldfeeds.load', data.placementId);
   }
   data.gtmOnSuccess();
 };
@@ -123,7 +107,7 @@ ___WEB_PERMISSIONS___
                   {"type": 1, "string": "execute"}
                 ],
                 "mapValue": [
-                  {"type": 1, "string": "yieldfeeds.mount"},
+                  {"type": 1, "string": "yieldfeeds.load"},
                   {"type": 8, "boolean": false},
                   {"type": 8, "boolean": false},
                   {"type": 8, "boolean": true}
@@ -145,3 +129,5 @@ ___NOTES___
 
 Import via GTM: Templates -> Tag Templates -> New -> (menu) Import -> yieldfeeds.tpl.
 Then create a tag from the template, set the Placement ID, trigger on the pages that should show ads.
+Where the widget renders, and whether it stores a visitor id, are now configured on the placement
+in the YieldFeeds publisher dashboard — not in this tag.
