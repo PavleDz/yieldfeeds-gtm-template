@@ -1,0 +1,8 @@
+homepage: https://yieldfeeds.com
+documentation: https://github.com/PavleDz/yieldfeeds-gtm-template#readme
+versions:
+- sha: b6c4342fd9706980fcb4621a60069766c489ea91
+  changeNotes: |
+    Initial release. Renders the YieldFeeds native listings carousel via a
+    placement ID, with an optional container CSS selector and an option to
+    disable first-party visitor-id storage for consent-gated setups.
