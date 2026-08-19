@@ -1,6 +1,13 @@
 homepage: https://yieldfeeds.com
 documentation: https://github.com/PavleDz/yieldfeeds-gtm-template#readme
 versions:
+- sha: dfb8d0b1314fb6000f17e579192f23b6d0d94fb5
+  changeNotes: |
+    Simplified to a single field: Placement ID. Where the widget renders and
+    whether it stores a visitor id are now configured on the placement in the
+    YieldFeeds dashboard, so the tag needs no CSS selector or consent checkbox.
+    Widget also gains prev/next arrows, wrap-around paging, and automatic
+    refresh on single-page-app route changes.
 - sha: b6c4342fd9706980fcb4621a60069766c489ea91
   changeNotes: |
     Initial release. Renders the YieldFeeds native listings carousel via a
