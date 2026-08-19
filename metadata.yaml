@@ -1,7 +1,7 @@
 homepage: https://yieldfeeds.com
 documentation: https://github.com/PavleDz/yieldfeeds-gtm-template#readme
 versions:
-- sha: dfb8d0b1314fb6000f17e579192f23b6d0d94fb5
+- sha: 4e20df11720a0ed61da48f2560d5f8c9b9be6ce0
   changeNotes: |
     Simplified to a single field: Placement ID. Where the widget renders and
     whether it stores a visitor id are now configured on the placement in the
