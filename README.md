@@ -17,7 +17,21 @@ Loads `https://yieldfeeds.com/embed.js` and renders an image-card carousel on yo
 1. **Templates → Tag Templates → New**, open the overflow menu → **Import**, select `template.tpl`, then **Save**.
 2. **Tags → New**, choose *YieldFeeds Listings Widget*.
 3. Enter your **Placement ID** from the YieldFeeds publisher dashboard. That is the only field.
-4. Trigger on the pages that should show ads, then publish.
+4. Give it the **Initialization - All Pages** trigger (or an Initialization trigger limited to the pages that should show ads), then publish.
+
+> **Use Initialization - All Pages, not the plain "All Pages" trigger.** "All Pages" fires on the
+> `gtm.js` event, which your *page's* GTM snippet pushes into `dataLayer` before the container
+> script loads. If your site hand-rolls that snippet - particularly if it also loads GA4's
+> `gtag/js` onto the same `dataLayer` - that queued event can be lost, and a tag triggered on it
+> then never fires: no widget, and no request ever reaching YieldFeeds, so nothing shows up in
+> your reporting either. `Initialization - All Pages` fires on `gtm.init`, which GTM synthesizes
+> itself at container initialization, so it does not depend on the page pushing anything.
+> Symptom to watch for: the widget renders in one browser but not another on the same page,
+> while your other tags are unaffected.
+
+The tag is safe to fire more than once, so extra triggers are free: `injectScript` uses a cache
+key, so the widget script is fetched and executed only once per page, and `load()` is a no-op
+against a container that is already mounted.
 
 ## Configuration
 

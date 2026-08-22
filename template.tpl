@@ -128,6 +128,20 @@ ___WEB_PERMISSIONS___
 ___NOTES___
 
 Import via GTM: Templates -> Tag Templates -> New -> (menu) Import -> yieldfeeds.tpl.
-Then create a tag from the template, set the Placement ID, trigger on the pages that should show ads.
+Then create a tag from the template, set the Placement ID, and give it a trigger.
+
+TRIGGER: use "Initialization - All Pages", not the plain "All Pages" page-view trigger.
+"All Pages" fires on the `gtm.js` event, which the *page's* GTM snippet pushes into dataLayer
+before the container script loads. On sites that hand-roll that snippet — especially ones that
+also load GA4's gtag/js onto the same dataLayer — that queued event can be lost, and a tag
+triggered on it then never fires at all. "Initialization - All Pages" fires on `gtm.init`, which
+GTM's own runtime synthesizes at container initialization, so it does not depend on the page
+having pushed anything. On a single-page app, add a History Change trigger too and point it at
+window.yieldfeeds.refresh() (see the embed guide).
+
+This tag is safe to fire more than once, so adding extra triggers costs nothing: injectScript is
+called with a cache key, so embed.js is fetched and executed only once per page, and load() is a
+no-op against a container that is already mounted.
+
 Where the widget renders, and whether it stores a visitor id, are now configured on the placement
 in the YieldFeeds publisher dashboard — not in this tag.
